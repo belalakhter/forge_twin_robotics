@@ -1,0 +1,40 @@
+{
+  "properties": {
+    "station": {
+      "enum": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "title": "Station",
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "jam",
+        "guard_open",
+        "emergency_stop",
+        "motor_trip",
+        "overheat",
+        "bearing_wear",
+        "service"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "active": {
+      "default": true,
+      "title": "Active",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "station",
+    "kind"
+  ],
+  "title": "Simulation",
+  "type": "object"
+}

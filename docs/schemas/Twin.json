@@ -1,0 +1,86 @@
+{
+  "$defs": {
+    "Part": {
+      "properties": {
+        "serial": {
+          "title": "Serial",
+          "type": "integer"
+        },
+        "position": {
+          "description": "Metres from the start of the line",
+          "maximum": 24,
+          "minimum": 0,
+          "title": "Position",
+          "type": "number"
+        },
+        "ok": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Null until inspected",
+          "title": "Ok"
+        }
+      },
+      "required": [
+        "serial",
+        "position",
+        "ok"
+      ],
+      "title": "Part",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "ts": {
+      "title": "Ts",
+      "type": "integer"
+    },
+    "parts": {
+      "items": {
+        "$ref": "#/$defs/Part"
+      },
+      "title": "Parts",
+      "type": "array"
+    },
+    "disturbances": {
+      "additionalProperties": {
+        "items": {
+          "enum": [
+            "jam",
+            "guard_open",
+            "emergency_stop",
+            "motor_trip",
+            "overheat",
+            "bearing_wear"
+          ],
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "propertyNames": {
+        "enum": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5",
+          "S6"
+        ]
+      },
+      "title": "Disturbances",
+      "type": "object"
+    }
+  },
+  "required": [
+    "ts",
+    "parts",
+    "disturbances"
+  ],
+  "title": "Twin",
+  "type": "object"
+}

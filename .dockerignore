@@ -1,0 +1,6 @@
+.git
+web
+plc
+docs
+**/__pycache__
+**/.pytest_cache

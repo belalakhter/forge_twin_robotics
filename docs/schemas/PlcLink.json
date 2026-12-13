@@ -1,0 +1,28 @@
+{
+  "properties": {
+    "ts": {
+      "title": "Ts",
+      "type": "integer"
+    },
+    "online": {
+      "title": "Online",
+      "type": "boolean"
+    },
+    "latency_ms": {
+      "title": "Latency Ms",
+      "type": "number"
+    },
+    "heartbeat": {
+      "title": "Heartbeat",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "ts",
+    "online",
+    "latency_ms",
+    "heartbeat"
+  ],
+  "title": "PlcLink",
+  "type": "object"
+}

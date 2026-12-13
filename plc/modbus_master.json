@@ -1,0 +1,21 @@
+[
+  {
+    "name": "remote_io",
+    "protocol": "MODBUS",
+    "config": {
+      "type": "SLAVE",
+      "transport": "tcp",
+      "host": "field",
+      "port": 5020,
+      "slave_id": UNIT,
+      "timeout_ms": 1000,
+      "reconnect": true,
+      "io_points": [
+        { "fc": 2, "offset": "0", "len": 16, "iec_location": "%IX0.0", "cycle_time_ms": 50, "error_handling": "set-to-zero" },
+        { "fc": 4, "offset": "0", "len": 8, "iec_location": "%IW0", "cycle_time_ms": 50 },
+        { "fc": 15, "offset": "0", "len": 8, "iec_location": "%QX0.0", "cycle_time_ms": 50 },
+        { "fc": 16, "offset": "0", "len": 2, "iec_location": "%QW0", "cycle_time_ms": 50 }
+      ]
+    }
+  }
+]

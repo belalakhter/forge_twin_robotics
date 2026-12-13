@@ -1,0 +1,29 @@
+{
+  "properties": {
+    "ts": {
+      "title": "Ts",
+      "type": "integer"
+    },
+    "serial": {
+      "title": "Serial",
+      "type": "integer"
+    },
+    "diameter": {
+      "description": "Measured diameter in millimetres",
+      "title": "Diameter",
+      "type": "number"
+    },
+    "ok": {
+      "title": "Ok",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "ts",
+    "serial",
+    "diameter",
+    "ok"
+  ],
+  "title": "Inspection",
+  "type": "object"
+}

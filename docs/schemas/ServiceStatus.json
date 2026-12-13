@@ -1,0 +1,13 @@
+{
+  "properties": {
+    "online": {
+      "title": "Online",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "online"
+  ],
+  "title": "ServiceStatus",
+  "type": "object"
+}

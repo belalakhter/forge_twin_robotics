@@ -1,0 +1,74 @@
+name: forgetwin
+
+x-app: &app
+  image: forgetwin-app
+  build: .
+  restart: unless-stopped
+  depends_on:
+    mosquitto:
+      condition: service_healthy
+
+x-plc: &plc
+  restart: unless-stopped
+  cap_add: [SYS_NICE]
+  depends_on: [field]
+
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2.0.22
+    restart: unless-stopped
+    ports: ["127.0.0.1:1883:1883"]
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - broker:/mosquitto/data
+    healthcheck:
+      test: ["CMD", "mosquitto_sub", "-t", "$$SYS/#", "-C", "1", "-W", "2"]
+      interval: 5s
+      retries: 12
+
+  field:
+    <<: *app
+    command: python -m forgetwin.field
+    ports: ["127.0.0.1:5020:5020"]
+
+  plc1:
+    <<: *plc
+    build: { context: plc, args: { PROGRAM: machining, UNIT: 1 } }
+    ports: ["127.0.0.1:5021:502"]
+
+  plc2:
+    <<: *plc
+    build: { context: plc, args: { PROGRAM: process, UNIT: 2 } }
+    ports: ["127.0.0.1:5022:502"]
+
+  plc3:
+    <<: *plc
+    build: { context: plc, args: { PROGRAM: finishing, UNIT: 3 } }
+    ports: ["127.0.0.1:5023:502"]
+
+  gateway:
+    <<: *app
+    command: python -m forgetwin.gateway
+    ports: ["127.0.0.1:4840:4840"]
+
+  api:
+    <<: *app
+    command: uvicorn forgetwin.api:app --host 0.0.0.0 --port 8000 --no-access-log
+    ports: ["127.0.0.1:8000:8000"]
+    volumes: [data:/data]
+
+  web:
+    build: web
+    restart: unless-stopped
+    depends_on: [api]
+    ports: ["127.0.0.1:3000:3000"]
+
+  tests:
+    <<: *app
+    profiles: [tests]
+    restart: "no"
+    command: python -m pytest -q -p no:cacheprovider
+
+volumes:
+  broker:
+  data:

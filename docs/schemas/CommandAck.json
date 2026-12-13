@@ -1,0 +1,65 @@
+{
+  "properties": {
+    "ts": {
+      "title": "Ts",
+      "type": "integer"
+    },
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "source": {
+      "enum": [
+        "mqtt",
+        "opcua"
+      ],
+      "title": "Source",
+      "type": "string"
+    },
+    "action": {
+      "enum": [
+        "start",
+        "stop",
+        "reset",
+        "speed"
+      ],
+      "title": "Action",
+      "type": "string"
+    },
+    "value": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Value"
+    },
+    "ok": {
+      "title": "Ok",
+      "type": "boolean"
+    },
+    "detail": {
+      "title": "Detail",
+      "type": "string"
+    },
+    "latency_ms": {
+      "title": "Latency Ms",
+      "type": "number"
+    }
+  },
+  "required": [
+    "ts",
+    "id",
+    "source",
+    "action",
+    "ok",
+    "detail",
+    "latency_ms"
+  ],
+  "title": "CommandAck",
+  "type": "object"
+}

@@ -1,0 +1,38 @@
+{
+  "properties": {
+    "ts": {
+      "description": "UTC time in milliseconds",
+      "title": "Ts",
+      "type": "integer"
+    },
+    "temperature": {
+      "description": "Degrees Celsius",
+      "title": "Temperature",
+      "type": "number"
+    },
+    "vibration": {
+      "description": "RMS velocity in mm/s",
+      "title": "Vibration",
+      "type": "number"
+    },
+    "current": {
+      "description": "Motor current in amperes",
+      "title": "Current",
+      "type": "number"
+    },
+    "speed": {
+      "description": "Belt speed in m/s",
+      "title": "Speed",
+      "type": "number"
+    }
+  },
+  "required": [
+    "ts",
+    "temperature",
+    "vibration",
+    "current",
+    "speed"
+  ],
+  "title": "Telemetry",
+  "type": "object"
+}

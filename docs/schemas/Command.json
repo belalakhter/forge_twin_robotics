@@ -1,0 +1,39 @@
+{
+  "properties": {
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "action": {
+      "enum": [
+        "start",
+        "stop",
+        "reset",
+        "speed"
+      ],
+      "title": "Action",
+      "type": "string"
+    },
+    "value": {
+      "anyOf": [
+        {
+          "maximum": 1000,
+          "minimum": 400,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Belt speed in mm/s",
+      "title": "Value"
+    }
+  },
+  "required": [
+    "id",
+    "action"
+  ],
+  "title": "Command",
+  "type": "object"
+}

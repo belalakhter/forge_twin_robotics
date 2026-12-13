@@ -1,0 +1,43 @@
+{
+  "properties": {
+    "ts": {
+      "title": "Ts",
+      "type": "integer"
+    },
+    "state": {
+      "enum": [
+        "stopped",
+        "idle",
+        "processing",
+        "blocked",
+        "faulted",
+        "offline"
+      ],
+      "title": "State",
+      "type": "string"
+    },
+    "fault": {
+      "maximum": 7,
+      "minimum": 0,
+      "title": "Fault",
+      "type": "integer"
+    },
+    "cycles": {
+      "title": "Cycles",
+      "type": "integer"
+    },
+    "rejects": {
+      "title": "Rejects",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "ts",
+    "state",
+    "fault",
+    "cycles",
+    "rejects"
+  ],
+  "title": "StationState",
+  "type": "object"
+}
